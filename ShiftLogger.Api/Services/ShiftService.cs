@@ -22,4 +22,27 @@ public class ShiftService : IShiftService
         _context.SaveChanges();
         return shift;
     }
+
+    public Shift? Update(int Id, Shift updatedShift)
+    {
+        var existing = _context.Shifts.Find(Id);
+        if (existing == null) return null;
+
+        existing.Name = updatedShift.Name;
+        existing.StartTime = updatedShift.StartTime;
+        existing.EndTime = updatedShift.EndTime;
+
+        _context.SaveChanges();
+        return existing; 
+    }
+
+    public bool Delete(int Id)
+    {
+        var existing = _context.Shifts.Find(Id);
+        if (existing == null) return false;
+
+        _context.Shifts.Remove(existing);
+        _context.SaveChanges();
+        return true;
+    }
 }

@@ -37,4 +37,12 @@ public class ShiftsController : ControllerBase
         var created = _service.Create(shift);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
+
+    [HttpPut("{id}")]
+    public IActionResult Update(int id, Shift shift)
+    {
+        var updated = _service.Update(id, shift);
+        if (updated == null) return NotFound();
+        return Ok(updated);
+    }
 }
